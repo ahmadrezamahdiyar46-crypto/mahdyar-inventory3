@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d6670"><meta name="description" content="سامانه مدیریت تجهیزات، امانت‌ها و گزارش‌های گروه جهادی مهدیار">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<title>انبار هیئت | گروه جهادی مهدیار</title>
+<style>
+:root{--teal:#0d6670;--deep:#084b53;--bg:#f3f6f6;--ink:#172b2e;--muted:#607477;--line:#dce6e6;--white:#fff;--gold:#bd9452;--red:#b64040;--green:#28794f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;font-size:14px}
+header{background:linear-gradient(130deg,var(--deep),var(--teal));color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:66px;height:66px;object-fit:cover;border-radius:13px;border:2px solid #ffffff70;background:#fff}.brand h1{font-size:18px;margin:0 0 6px}.brand p{margin:0;color:#d7eeee;font-size:12px}
+main{max-width:980px;margin:auto;padding:16px 14px 90px}.page{display:none}.page.active{display:block}
+h2{font-size:18px;margin:10px 0 14px}h3{font-size:15px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:25px;color:var(--teal);margin-top:7px}.stat span{color:var(--muted);font-size:12px}
+.panel{margin-top:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--teal);color:white;font:inherit;cursor:pointer}.secondary{background:#e8f1f1;color:var(--deep)}.danger{background:#faeaea;color:var(--red)}.small{padding:7px 10px;font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;font:inherit;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}.full{grid-column:1/-1}
+.item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#edf2f2}.grow{flex:1;min-width:0}.grow strong{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#e8f1f1;color:var(--deep);font-size:11px}.pill.red{background:#faeaea;color:var(--red)}.pill.green{background:#e7f4eb;color:var(--green)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;overflow-x:auto;justify-content:flex-start;gap:4px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:16%}nav button.active{color:var(--teal);font-weight:bold}nav i{font-style:normal;font-size:19px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px}.hidden{display:none!important}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.notice{background:#fff8e9;border:1px solid #f0dfb8;padding:11px;border-radius:12px;color:#79591f;font-size:12px;margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.brand h1{font-size:16px}}
+@media print{body{background:white}.no-print,header,nav,.screen-only{display:none!important}#printArea{display:block!important}.print-head{display:flex;align-items:center;gap:16px;border-bottom:2px solid #0d6670;padding-bottom:12px;margin-bottom:16px}.print-head img{width:100px;height:100px;object-fit:cover}.print-head .print-title{flex:1;text-align:right}.print-head h1{font-size:20px;margin:0 0 6px}.print-head p{margin:3px 0;font-size:12px}.print-meta{display:flex;justify-content:space-between;margin:10px 0 16px;font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #888;padding:7px;text-align:right}th{background:#edf4f4} .signature{margin-top:50px;display:flex;justify-content:space-between}.letter-body{white-space:pre-wrap;line-height:2}.print-logo{position:absolute;left:20px;top:15px}}
+
+/* Mahdiyar premium offline identity */
+:root{--teal:#12685f;--deep:#082f2b;--bg:#f4f2eb;--ink:#172b28;--muted:#697873;--line:#e4ddce;--white:#fff;--gold:#c5a15e;--red:#a94444;--green:#28794f;--accent:#c5a15e}
+body{font-family:Tahoma,Arial,sans-serif;font-weight:600;background:var(--bg);transition:background .35s,color .35s}
+header{background:radial-gradient(circle at 85% 0%,#287d70 0,transparent 36%),linear-gradient(135deg,#061f1d,#0b5149 60%,#123b35);border-radius:0 0 30px 30px;box-shadow:0 12px 35px #061f1d26;position:relative;overflow:hidden}
+header:after{content:"۞";position:absolute;left:-18px;top:-40px;font-size:180px;color:#ffffff0b;pointer-events:none}
+.brand img{border-radius:18px;border:2px solid #d5b66e;box-shadow:0 5px 20px #0003;width:72px;height:72px;object-fit:cover}
+.brand h1{font-size:19px;font-weight:900;letter-spacing:-.4px}.brand p{font-size:12px;color:#e7dfc9}
+main{padding-top:20px}.page.active{animation:pageIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.stat,.panel{border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:20px;box-shadow:0 8px 26px #152b2410;background:var(--white)}
+.stat{background:linear-gradient(145deg,var(--white),color-mix(in srgb,var(--bg) 60%,white))}.stat b{color:var(--teal);font-weight:900}
+button,.btn{background:linear-gradient(135deg,var(--teal),var(--deep));border-radius:13px;font-weight:800;box-shadow:0 5px 14px #062e2820;transition:transform .18s,filter .18s,box-shadow .18s}
+button:active{transform:scale(.97)}button:hover{filter:brightness(1.08);box-shadow:0 7px 18px #062e2828}.secondary{background:color-mix(in srgb,var(--gold) 17%,white);color:var(--deep);box-shadow:none}.danger{background:#faeaea;color:var(--red)}
+input,select,textarea{border-radius:13px;border-color:var(--line);transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.item{padding:13px 0}.thumb{border-radius:14px;border:1px solid var(--line)}
+nav{background:color-mix(in srgb,var(--white) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));box-shadow:0 -8px 24px #172b2810}nav button{min-width:62px;flex:1 0 62px;font-size:10px}nav button.active{color:var(--teal)}nav button.active i{background:color-mix(in srgb,var(--gold) 18%,white);border-radius:10px;padding:2px 10px}
+.gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 12%,#1d6d5e,#092d29 52%,#041b19);overflow:auto}.gate.hidden,.modal-gate.hidden{display:none!important}
+.gate:before,.gate:after{content:"۞";position:fixed;color:#d4b46a12;font-size:min(75vw,560px);pointer-events:none}.gate:before{top:-190px;right:-170px}.gate:after{bottom:-220px;left:-180px}
+.gate-card{width:min(100%,440px);position:relative;z-index:1;text-align:center;padding:34px 26px 26px;border:1px solid #d4b46a77;border-radius:30px;background:linear-gradient(145deg,#fffefaF5,#f4efe2F2);box-shadow:0 28px 90px #0006;overflow:hidden;animation:gateEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.gate-card:before{content:"";position:absolute;inset:9px;border:1px solid #c5a15e55;border-radius:23px;pointer-events:none}.gate-logo-wrap{width:142px;height:142px;margin:0 auto 18px;padding:7px;border-radius:30px;background:linear-gradient(135deg,#d9bd7a,#fff4d8,#94713b);box-shadow:0 12px 32px #143c3228}.gate-logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:24px}.welcome-kicker{font-size:10px;letter-spacing:1px;color:#94723b;font-weight:900}.gate-card h1{font-family:'Noto Nastaliq Urdu','IranNastaliq','B Nazanin',serif;font-size:31px;color:#0b5148;margin:15px 0 8px;font-weight:900}.gate-card>p{color:#5d6a61;line-height:2;font-size:13px}.gate-line{height:1px;background:linear-gradient(90deg,transparent,#c5a15e,transparent);margin:22px 0}.gate-primary{width:100%;padding:14px 18px;border-radius:15px;background:linear-gradient(120deg,#0d6256,#082e29);color:#fff;font-size:14px;font-weight:900;box-shadow:0 9px 22px #0a463a35}.gate-primary span{font-size:20px;margin-right:8px}.gate-foot{margin-top:20px;color:#8b8b7b;font-size:10px}.login-card{text-align:right}.mini-emblem{width:82px;height:82px;padding:4px;margin:0 auto 16px;border-radius:20px;background:#d7bd7b}.mini-emblem img{width:100%;height:100%;object-fit:cover;border-radius:16px}.login-card h2{text-align:center;color:#0b5148;font-size:22px;margin:8px 0}.login-card>p{text-align:center}.login-card label{color:#6a6d61;font-weight:800}.login-card input{background:#fffdf8}.login-card .gate-primary{margin-top:18px}.login-error{color:#b43e3e;font-size:12px;min-height:18px;margin-top:8px;text-align:center}
+@keyframes gateEnter{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.modal-gate{position:fixed;inset:0;z-index:900;background:#061b18b8;backdrop-filter:blur(12px);display:grid;place-items:center;padding:12px}.admin-lock-card{width:min(100%,390px);background:#f8f6ef;border:1px solid #d1b36c;border-radius:24px;padding:24px;text-align:center;box-shadow:0 25px 80px #0005}.admin-lock-card h2{color:#0c4c43;margin:8px 0}.admin-lock-card p{color:#72776c;font-size:12px;line-height:1.9}.admin-lock-card input{text-align:center;direction:ltr;margin:12px 0}.admin-sheet{width:min(100%,850px);max-height:94dvh;overflow:auto;background:#f8f6ef;border:1px solid #d1b36c;border-radius:24px;padding:20px;box-shadow:0 25px 80px #0005;animation:gateEnter .35s ease both}.admin-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e3d8bd;padding-bottom:14px;margin-bottom:16px}.admin-head h2{margin:5px 0;color:#0c4c43}.admin-head p{margin:0;color:#72776c;font-size:12px}.close-admin{background:#e8e1d2;color:#443c2e;box-shadow:none}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-block{background:#fff;border:1px solid #e8dfcb;border-radius:16px;padding:14px}.admin-block h3{color:#174c42;font-size:14px}.admin-block label{font-weight:700}.admin-block input[type=color]{height:42px;padding:4px}.admin-block input[type=file]{font-size:11px}.admin-wide{grid-column:1/-1}.switchline{display:flex!important;align-items:center;gap:8px}.switchline input,.tab-toggles input{width:auto}.tab-toggles{display:flex;flex-wrap:wrap;gap:12px}.tab-toggles label{display:flex;align-items:center;gap:6px;background:#f5f1e7;border-radius:10px;padding:8px 10px;margin:0}.admin-actions{display:flex;gap:10px;justify-content:space-between;margin-top:16px}.admin-actions button{width:50%}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}.admin-wide{grid-column:auto}.gate-card{padding:28px 20px}.gate-logo-wrap{width:124px;height:124px}.gate-card h1{font-size:27px}.admin-sheet{padding:14px}.admin-actions{flex-direction:column}.admin-actions button{width:100%}}
+@media print{.gate,.modal-gate{display:none!important}}
+
+.report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.report-stat{background:linear-gradient(145deg,#fff,#f6f1e5);border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 5px 16px #173b3210}.report-stat span{display:block;color:var(--muted);font-size:11px}.report-stat b{display:block;color:var(--teal);font-size:21px;margin-top:5px}.report-table{overflow:auto;border-radius:14px;border:1px solid var(--line)}.report-table table{width:100%;border-collapse:collapse}.report-table th{background:#e8f0eb;color:#174b41}.report-table td,.report-table th{padding:10px;border-bottom:1px solid var(--line);text-align:right}.letter-body{background:linear-gradient(135deg,#fffdf7,#f6f1e6);border:1px solid #e6dcc5;border-right:4px solid var(--gold);border-radius:14px;padding:20px;line-height:2.2}.print-head{background:linear-gradient(135deg,#f8f6ef,#edf4ef);padding:16px;border-radius:12px 12px 0 0}.print-head h2{color:#0d6256;margin-top:12px}.signature{border-top:1px solid #d7c69f;padding-top:18px}@media(max-width:600px){.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header class="no-print"><div class="brand"><img id="brandLogo" src="logo.jpg" alt="نشان گروه جهادی مهدیار"><div><h1>انبار هیئت مهدیار</h1><p>سامانه مدیریت تجهیزات و فضاسازی هیئت</p></div></div></header>
+<main>
+<section id="home" class="page active">
+<h2>داشبورد</h2>
+<div class="cards">
+<div class="stat"><span>کل موجودی ثبت‌شده</span><b id="sTotal">۰</b></div>
+<div class="stat"><span>تعداد موجود</span><b id="sAvailable">۰</b></div>
+<div class="stat"><span>امانت نزد دیگران</span><b id="sLoaned">۰</b></div>
+<div class="stat"><span>امانت‌های سررسیدشده</span><b id="sOverdue">۰</b></div>
+</div>
+<div id="dueBox" class="notice hidden"></div>
+<div class="panel"><div class="sectionhead"><h3>دسترسی سریع</h3></div><div class="actions"><button onclick="showPage('inventory')">＋ ثبت وسیله</button><button class="secondary" onclick="showPage('loans')">ثبت امانت</button><button class="secondary" onclick="showPage('reports')">گزارش ماهانه</button></div></div>
+<div class="panel"><h3>آخرین امانت‌ها</h3><div id="recentLoans" class="muted">هنوز امانتی ثبت نشده است.</div></div>
+<div class="notice">یادآوری موعدها هنگام باز کردن برنامه بررسی می‌شود. برای اعلان، اجازه اعلان مرورگر را فعال کنید. در نسخه وب، اعلان دقیق در زمان بسته بودن کامل برنامه به پشتیبانی مرورگر و سیستم‌عامل وابسته است.</div>
+</section>
+
+<section id="inventory" class="page">
+<div class="sectionhead"><h2>مدیریت موجودی</h2><button onclick="newItem()">＋ وسیله جدید</button></div>
+<div id="itemForm" class="panel hidden">
+<h3 id="itemFormTitle">ثبت وسیله جدید</h3>
+<div class="formgrid">
+<div><label>نام وسیله *</label><input id="iName" placeholder="مثلاً کتیبه محرم"></div>
+<div><label>دسته‌بندی</label><select id="iCategory"><option>کتیبه</option><option>پرچم</option><option>پارچه</option><option>دکور</option><option>سایر</option></select></div>
+<div><label>تعداد کل *</label><input id="iQty" type="number" min="1" value="1"></div>
+<div><label>محل نگهداری</label><input id="iPlace" placeholder="مثلاً انبار هیئت"></div>
+<div class="full"><label>توضیحات</label><textarea id="iNote" placeholder="رنگ، ابعاد، مناسبت استفاده و..."></textarea></div>
+<div class="full"><label>تصویر وسیله</label>
+<input id="iPhoto" type="file" accept="image/*" hidden>
+<div class="actions"><label class="btn" for="iCamera">📷 عکس با دوربین</label><input id="iCamera" type="file" accept="image/*" capture="environment" hidden onchange="chooseItemPhoto(this)"><label class="btn secondary" for="iGallery">🖼️ انتخاب از گالری</label><input id="iGallery" type="file" accept="image/*" hidden onchange="chooseItemPhoto(this)"></div>
+<div id="itemPhotoPreview" class="muted" style="margin-top:8px">هنوز تصویری انتخاب نشده است.</div>
+<small class="muted">می‌توانی مستقیماً عکس بگیری یا از تصاویر گوشی انتخاب کنی.</small></div>
+</div>
+<div class="actions"><button onclick="saveItem()">ذخیره وسیله</button><button class="secondary" onclick="cancelItem()">انصراف</button></div>
+</div>
+<div class="panel"><input id="itemSearch" placeholder="جست‌وجو در وسایل..." oninput="renderItems()"><div id="itemsList"></div></div>
+</section>
+
+<section id="loans" class="page">
+<div class="sectionhead"><h2>امانت‌ها</h2><button onclick="openLoanForm()">＋ ثبت امانت</button></div>
+<div id="loanForm" class="panel hidden">
+<h3>ثبت امانت وسیله</h3><div class="formgrid">
+<div class="full"><label>وسیله *</label><select id="lItem"></select></div>
+<div><label>نام امانت‌گیرنده *</label><input id="lPerson" placeholder="نام و نام خانوادگی"></div>
+<div><label>شماره تماس امانت‌گیرنده</label><input id="lPhone" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+<div><label>تعداد *</label><input id="lQty" type="number" min="1" value="1"></div>
+<div><label>تاریخ تحویل</label><input id="lOut" type="date"></div>
+<div><label>موعد بازگشت</label><input id="lDue" type="date"></div>
+<div class="full"><label>توضیحات</label><textarea id="lNote"></textarea></div>
+</div><div class="actions"><button onclick="saveLoan()">ثبت امانت</button><button class="secondary" onclick="closeLoanForm()">انصراف</button></div>
+</div>
+<div class="panel"><div id="loansList"></div></div>
+</section>
+
+<section id="received" class="page">
+ <div class="sectionhead"><h2>امانت‌های گرفته‌شده</h2><button onclick="openReceivedForm()">＋ ثبت امانت دریافتی</button></div>
+ <div id="receivedForm" class="panel hidden"><h3>ثبت وسیله امانت‌گرفته‌شده</h3><div class="formgrid">
+  <div><label>نام وسیله *</label><input id="rName" placeholder="مثلاً پروژکتور"></div><div><label>نام امانت‌دهنده *</label><input id="rPerson" placeholder="نام و نام خانوادگی"></div>
+  <div><label>شماره تماس</label><input id="rPhone" inputmode="tel" placeholder="09xxxxxxxxx"></div><div><label>تعداد</label><input id="rQty" type="number" min="1" value="1"></div>
+  <div><label>تاریخ دریافت</label><input id="rOut" type="date"></div><div><label>موعد بازگشت</label><input id="rDue" type="date"></div><div class="full"><label>توضیحات</label><textarea id="rNote"></textarea></div>
+ </div><div class="actions"><button onclick="saveReceived()">ذخیره امانت دریافتی</button><button class="secondary" onclick="document.getElementById('receivedForm').classList.add('hidden')">انصراف</button></div></div>
+ <div class="panel"><div id="receivedList"></div></div>
+</section>
+
+<section id="communications" class="page">
+ <h2>ارتباطات سراسری گروه</h2>
+ <div class="panel"><h3>پیام داخلی بین بخش‌ها</h3><p class="muted">پیام‌ها با نام بخش فرستنده ثبت می‌شوند. در حالت آنلاین، همه بخش‌های واردشده پیام‌های مجاز را می‌بینند.</p>
+  <div class="formgrid"><div><label>گیرنده</label><select id="msgTo"><option value="همه">همه بخش‌ها</option><option>تبلیغات</option><option>رسانه</option><option>برق</option><option>تدارکات</option><option>صوت</option><option>مدیریت</option></select></div><div class="full"><label>متن پیام</label><textarea id="msgBody" rows="3" placeholder="متن پیام را بنویسید..."></textarea></div><div class="full"><label>پیوست فایل، تصویر یا سند</label><input id="msgFiles" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip"><small class="muted">حداکثر ۵ فایل، هرکدام تا ۸ مگابایت.</small><div id="msgFilesPreview" class="muted"></div></div></div>
+  <div class="actions"><button onclick="sendGroupMessage()">ارسال پیام داخلی</button><button class="secondary" onclick="refreshMessages()">به‌روزرسانی پیام‌ها</button></div><div id="messagesList" style="margin-top:14px"></div>
+ </div>
+ <div class="panel"><h3>ارسال پیامک سراسری</h3><p class="muted">برای ارسال گزارش یا پیام به شماره موبایل ایران، شماره‌ها را با ویرگول جدا کن. دکمه ارسال، برنامه پیامک گوشی را با متن آماده باز می‌کند تا ارسال را تأیید کنی.</p>
+  <div><label>شماره‌های دریافت‌کننده</label><textarea id="smsRecipients" rows="2" placeholder="0912xxxxxxx, 0935xxxxxxx"></textarea></div><div><label>متن پیامک / گزارش</label><textarea id="smsBody" rows="4" placeholder="متن پیام یا خلاصه گزارش را بنویسید..."></textarea></div>
+  <div class="actions"><button onclick="sendBulkSms()">بازکردن پیامک گوشی</button><button class="secondary" onclick="fillSmsReport()">قرار دادن خلاصه گزارش موجودی</button></div><div id="smsHistory" class="muted" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section id="reports" class="page">
+<h2>گزارش ماهانه موجودی</h2>
+<div class="panel">
+<label>ماه گزارش</label><input id="reportMonth" type="month">
+<div class="actions" style="margin-top:12px"><button onclick="printReport()">چاپ / ذخیره PDF گزارش</button><button class="secondary" onclick="exportBackup()">پشتیبان‌گیری اطلاعات</button></div>
+</div>
+<div class="panel"><h3>پیش‌نمایش گزارش</h3><div id="reportPreview"></div></div>
+</section>
+
+<section id="letters" class="page">
+<h2>نامه‌نگاری</h2>
+<div class="panel">
+<div class="formgrid">
+<div><label>شماره نامه</label><input id="letterNo" placeholder="مثلاً ۱۴۰۵/۰۰۱"></div>
+<div><label>تاریخ نامه</label><input id="letterDate" type="date"></div>
+<div><label>گیرنده</label><input id="letterTo" value="مسئول محترم هیئت"></div>
+<div><label>موضوع</label><input id="letterSubject" placeholder="موضوع نامه"></div>
+<div class="full"><label>متن نامه</label><textarea id="letterBody" placeholder="متن نامه را اینجا بنویسید..."></textarea></div><div><label>ارسال نامه به بخش</label><select id="letterRecipient"><option>مدیریت</option><option>تبلیغات</option><option>رسانه</option><option>برق</option><option>تدارکات</option><option>صوت</option><option>همه</option></select></div><div class="full"><label>پیوست نامه</label><input id="letterFiles" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"><small class="muted">می‌توانی تصویر یا فایل سند را همراه نامه بفرستی.</small></div>
+<div><label>نام امضاکننده</label><input id="letterSigner" placeholder="مسئول فضاسازی و دکور"></div>
+</div>
+<div class="actions"><button onclick="printLetter()">چاپ نامه / ذخیره PDF</button><button class="secondary" onclick="saveLetter()">ذخیره پیش‌نویس</button><button onclick="sendLetterToDept()">ارسال نامه به بخش انتخاب‌شده</button></div>
+</div>
+<div class="panel"><h3>پیش‌نویس‌های ذخیره‌شده</h3><div id="lettersList"></div></div>
+</section>
+
+<section id="settings" class="page">
+<h2>تنظیمات و پشتیبان‌گیری</h2>
+<div class="panel">
+<h3>اعلان سررسید امانت</h3><p class="muted">برای دریافت اعلان‌های یادآوری، مجوز اعلان را فعال کن. برنامه با هر بار باز شدن، موعدهای نزدیک و عقب‌افتاده را بررسی می‌کند.</p>
+<button onclick="enableNotifications()">فعال‌سازی اعلان‌ها</button>
+<hr><h3>پشتیبان‌گیری و بازیابی</h3><p class="muted">فایل پشتیبان شامل فهرست وسایل، امانت‌ها و نامه‌هاست. عکس‌ها نیز در نسخه پشتیبان قرار می‌گیرند.</p>
+<div class="actions"><button onclick="exportBackup()">دریافت فایل پشتیبان</button><label class="btn secondary" style="display:inline-block">بازیابی فایل پشتیبان<input type="file" accept="application/json" onchange="importBackup(event)" hidden></label></div>
+<hr><h3>شخصی‌سازی و مدیریت ظاهر</h3><p class="muted">مدیریت پوسته، فونت، لوگو، متن‌ها و نمایش بخش‌ها</p><button onclick="openAdmin()">⚙ ورود به پنل مدیریت</button><button class="secondary" style="margin-right:6px" onclick="logoutApp()">خروج از برنامه</button><hr><h3>درباره برنامه</h3><p>انبار هیئت مهدیار<br>گروه جهادی مهدیار</p>
+</div>
+</section>
+
+<div id="printArea" class="hidden"></div>
+</main>
+<div id="welcomeGate" class="gate gate-welcome">
+  <div class="gate-ornament"></div><div class="gate-card">
+    <div class="gate-logo-wrap"><img id="welcomeLogo" src="logo.jpg" alt="لوگوی گروه جهادی مهدیار"></div>
+    <div class="welcome-kicker">سامانه اختصاصی مدیریت تجهیزات و فضاسازی</div>
+    <h1 id="welcomeTitle">گروه جهادی مهدیار</h1>
+    <p id="welcomeSubtitle">خدمت، نظم و همدلی در مسیر اهل‌بیت علیهم‌السلام</p>
+    <div class="gate-line"></div>
+    <button class="gate-primary" onclick="showLoginGate()">ورود به اپلیکیشن <span>←</span></button>
+    <div class="gate-foot">ذخیره‌سازی محلی و همگام‌سازی آنلاین · ویژه گروه جهادی مهدیار</div>
+  </div>
+</div>
+<div id="loginGate" class="gate hidden">
+  <div class="gate-card login-card">
+    <div class="mini-emblem"><img id="loginLogo" src="logo.jpg" alt="لوگو"></div>
+    <div class="welcome-kicker">خوش آمدید</div><h2>ورود به سامانه</h2>
+    <p class="muted">برای ادامه، اطلاعات ورود را وارد کنید</p>
+    <label for="loginUser">نام کاربری</label><input id="loginUser" autocomplete="username" placeholder="نام کاربری">
+    <label for="loginPass">رمز عبور</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="رمز عبور">
+    <div id="loginError" class="login-error"></div>
+    <button class="gate-primary" onclick="loginApp()">ورود امن به برنامه</button>
+    <div class="gate-foot">گروه جهادی مهدیار</div>
+  </div>
+</div>
+<div id="adminLock" class="modal-gate hidden"><div class="admin-lock-card"><div class="mini-emblem"><img src="logo.jpg" alt="لوگوی مهدیار"></div><span class="welcome-kicker">AUTHORIZED ACCESS</span><h2>ورود مدیر سامانه</h2><p>برای مدیریت و شخصی‌سازی برنامه، رمز مدیر را وارد کنید.</p><input id="adminPassword" type="password" placeholder="رمز عبور پنل مدیریت"><div id="adminLockError" class="login-error"></div><button class="gate-primary" onclick="unlockAdmin()">تأیید و ورود</button><button class="secondary" style="width:100%;margin-top:8px" onclick="document.getElementById('adminLock').classList.add('hidden')">بازگشت</button></div></div>
+<div id="adminGate" class="modal-gate hidden">
+ <div class="admin-sheet">
+  <div class="admin-head"><div><span class="welcome-kicker">CONTROL CENTER</span><h2>پنل مدیریت مهدیار</h2><p>شخصی‌سازی تجربه و هویت بصری برنامه</p></div><button class="close-admin" onclick="closeAdmin()">✕</button></div>
+  <div class="admin-grid">
+   <section class="admin-block"><h3>🎨 پوسته و رنگ‌بندی</h3><label>انتخاب تم</label><select id="admTheme" onchange="applyAdminPreview()"><option value="emerald">زمردی و طلایی</option><option value="midnight">سرمه‌ای و طلایی</option><option value="ivory">کرم و طلایی</option><option value="onyx">مشکی و طلایی</option><option value="rose">زرشکی و شامپاینی</option></select><label>رنگ تأکیدی دلخواه</label><input id="admAccent" type="color" value="#b99555" onchange="applyAdminPreview()"></section>
+   <section class="admin-block"><h3>✒️ تایپوگرافی</h3><label>فونت بخش‌های داخلی</label><select id="admFont" onchange="applyAdminPreview()"><option value="Tahoma,Arial,sans-serif">مدرن فارسی</option><option value="Arial,sans-serif">ساده و خوانا</option><option value="'Trebuchet MS',Arial,sans-serif">مدرن گرد</option><option value="'B Nazanin',Tahoma,serif">رسمی فارسی</option></select><label>اندازه نوشته‌ها</label><select id="admSize" onchange="applyAdminPreview()"><option value="13px">کوچک</option><option value="14px" selected>استاندارد</option><option value="15px">درشت</option><option value="16px">بزرگ</option></select></section>
+   <section class="admin-block"><h3>🖼️ هویت و لوگو</h3><label>انتخاب لوگوی جدید از گالری</label><input id="admLogo" type="file" accept="image/*"><p class="muted">لوگوی فعلی برنامه همان نشان اصلی ارسالی گروه جهادی مهدیار است.</p><label class="switchline"><input id="admMotion" type="checkbox" checked> فعال بودن انیمیشن‌ها و انتقال نرم</label></section>
+   <section class="admin-block"><h3>📝 ویرایش نوشته‌ها</h3><label>عنوان صفحه خوشامدگویی</label><input id="admWelcomeTitle" value="گروه جهادی مهدیار"><label>متن زیرعنوان خوشامدگویی</label><input id="admWelcomeSubtitle" value="خدمت، نظم و همدلی در مسیر اهل‌بیت علیهم‌السلام"><label>عنوان سربرگ برنامه</label><input id="admAppTitle" value="انبار هیئت مهدیار"><label>توضیح سربرگ</label><input id="admAppSubtitle" value="سامانه مدیریت تجهیزات و فضاسازی هیئت"></section>
+   <section class="admin-block admin-wide"><h3>📝 ویرایش متن‌های صفحات</h3><p class="muted">عنوان‌ها، توضیحات و نوشته‌های ثابت صفحات را از این قسمت ویرایش کن.</p><button type="button" class="secondary" onclick="buildTextEditor()">بارگذاری فهرست متن‌های قابل ویرایش</button><div id="admTextEditor" class="formgrid" style="margin-top:12px;max-height:300px;overflow:auto"></div></section>
+   <section class="admin-block"><h3>🗂️ مدیریت دسته‌بندی‌ها</h3><label>هر دسته‌بندی در یک خط نوشته شود</label><textarea id="admCategories" rows="7" placeholder="کتیبه&#10;پرچم&#10;پارچه&#10;دکور&#10;سایر"></textarea><p class="muted">دسته‌بندی‌های حذف‌شده از وسایل قبلی پاک نمی‌شوند؛ فقط از فهرست انتخاب‌های جدید حذف می‌شوند.</p></section>
+   <section class="admin-block admin-wide"><h3>👥 مدیریت حساب‌های کاربری</h3><p class="muted">افزودن، ویرایش، غیرفعال‌کردن و حذف حساب‌ها. عملیات حساب‌ها از طریق تابع امن سرور انجام می‌شود.</p><div class="formgrid"><div><label>نام کاربری</label><input id="admUserName" placeholder="مثلاً مسئول جدید"></div><div><label>بخش</label><select id="admUserDepartment"><option>تبلیغات</option><option>رسانه</option><option>برق</option><option>تدارکات</option><option>صوت</option></select></div><div><label>رمز عبور (حداقل ۶ نویسه)</label><input id="admUserPassword" type="password" autocomplete="new-password" placeholder="رمز حساب"></div><div class="actions"><button type="button" onclick="saveManagedUser()">ثبت / ذخیره حساب</button><button type="button" class="secondary" onclick="clearManagedUserForm()">پاک‌کردن فرم</button></div></div><input id="admUserId" type="hidden"><div class="actions"><button type="button" class="secondary" onclick="refreshManagedUsers()">به‌روزرسانی فهرست حساب‌ها</button></div><div id="managedUsersList" style="margin-top:10px"></div></section>
+   <section class="admin-block admin-wide"><h3>🕘 نشست‌های کاربران</h3><p class="muted">سوابق ورود و خروج حساب‌ها در سرور ثبت می‌شود. بستن ناگهانی مرورگر ممکن است زمان خروج را ثبت نکند؛ برای ثبت دقیق خروج از دکمه «خروج از برنامه» استفاده شود.</p><div class="actions"><button type="button" class="secondary" onclick="refreshSessionHistory()">به‌روزرسانی سوابق</button></div><div id="sessionHistoryList" style="max-height:300px;overflow:auto;margin-top:10px"><div class="muted">برای مشاهده، پنل مدیریت را باز کن.</div></div></section>
+   <section class="admin-block admin-wide"><h3>☁️ اتصال سراسری بین گوشی‌ها</h3><p class="muted">اطلاعات اتصال پروژه Supabase را اینجا وارد کن. این مقادیر روی همین گوشی ذخیره می‌شوند؛ کلید محرمانه Service Role را هرگز اینجا وارد نکن.</p><label>آدرس پروژه Supabase</label><input id="cloudUrl" placeholder="https://xxxxxxxx.supabase.co"><label>کلید عمومی anon / publishable</label><input id="cloudAnon" placeholder="sb_publishable_... یا anon key"><div class="actions"><button onclick="saveCloudSettings()">ذخیره و آزمایش اتصال</button><button class="secondary" onclick="showCloudHelp()">راهنمای راه‌اندازی</button></div><div id="cloudStatus" class="muted"></div><p class="muted">برای همگام‌سازی واقعی، باید جدول‌ها و سیاست‌های دسترسی فایل SQL همراه ZIP اجرا و شش حساب کاربری در بخش Authentication ساخته شوند.</p></section>
+   <section class="admin-block"><h3>📲 یادآوری پیامکی</h3><label>شماره تلفن مسئول برنامه</label><input id="admOwnerPhone" inputmode="tel" placeholder="09xxxxxxxxx"><p class="muted">برنامه متن پیامک را برای هر دو نفر آماده می‌کند. ارسال خودکار پیامک از نسخه وب آفلاین ممکن نیست؛ ارسال با تأیید شما در برنامه پیامک گوشی انجام می‌شود.</p></section>
+   <section class="admin-block admin-wide"><h3>🧭 مدیریت نوار دسترسی</h3><p class="muted">می‌توانی نمایش هر بخش را در نوار پایین روشن یا خاموش کنی؛ اطلاعات آن بخش حذف نمی‌شود.</p><div class="tab-toggles"><label><input type="checkbox" data-nav="home" checked> خانه</label><label><input type="checkbox" data-nav="inventory" checked> موجودی</label><label><input type="checkbox" data-nav="loans" checked> امانت‌ها</label><label><input type="checkbox" data-nav="reports" checked> گزارش</label><label><input type="checkbox" data-nav="letters" checked> نامه‌ها</label><label><input type="checkbox" data-nav="settings" checked> تنظیمات</label></div></section>
+  </div>
+  <div class="admin-actions"><button class="secondary" onclick="resetAdminSettings()">بازگشت به تنظیمات اولیه</button><button class="gate-primary" onclick="saveAdminSettings()">ذخیره تنظیمات</button></div>
+ </div>
+</div>
+
+
+<nav class="no-print">
+<button data-page="home" class="active" onclick="showPage('home')"><i>⌂</i>خانه</button>
+<button data-page="inventory" onclick="showPage('inventory')"><i>▤</i>موجودی</button>
+<button data-page="loans" onclick="showPage('loans')"><i>⇄</i>امانت‌ها</button>
+<button data-page="received" onclick="showPage('received')"><i>↙</i>گرفته‌شده</button>
+<button data-page="communications" onclick="showPage('communications')"><i>✉</i>پیام‌ها</button>
+<button data-page="reports" onclick="showPage('reports')"><i>▥</i>گزارش</button>
+<button data-page="letters" onclick="showPage('letters')"><i>✉</i>نامه‌ها</button>
+<button data-page="settings" onclick="showPage('settings')"><i>⚙</i>تنظیمات</button>
+</nav>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="app.js?v=8"></script>
+<script>
+// Secure authentication is provided by mahdyar-extra.js and Supabase Auth.
+const ADMIN_STORE='mahdiyar_visual_settings_v1';
+const defaultVisual={theme:'emerald',accent:'#c5a15e',font:'Tahoma,Arial,sans-serif',size:'14px',motion:true,welcomeTitle:'گروه جهادی مهدیار',welcomeSubtitle:'خدمت، نظم و همدلی در مسیر اهل‌بیت علیهم‌السلام',appTitle:'انبار هیئت مهدیار',appSubtitle:'سامانه مدیریت تجهیزات و فضاسازی هیئت',nav:{home:true,inventory:true,loans:true,reports:true,letters:true,settings:true},ownerPhone:'',logo:null,customTexts:{}};
+let visualSettings={...defaultVisual};
+function loadVisualSettings(){try{visualSettings={...defaultVisual,...JSON.parse(localStorage.getItem(ADMIN_STORE)||'{}')};visualSettings.nav={...defaultVisual.nav,...(visualSettings.nav||{})};visualSettings.customTexts=visualSettings.customTexts||{}}catch(e){visualSettings={...defaultVisual}}applyVisualSettings();applyCustomTexts()}
+function textNodes(){let out=[];function walk(el,path){if(!el||['SCRIPT','STYLE','TEXTAREA','INPUT','OPTION'].includes(el.tagName)||['itemsList','loansList','recentLoans','reportPreview','lettersList','dueBox','printArea'].includes(el.id)||el.closest('#adminGate,#adminLock,#welcomeGate,#loginGate,#printArea'))return;Array.from(el.childNodes).forEach((n,i)=>{let p=path+'/'+i;if(n.nodeType===3&&n.nodeValue.trim())out.push({node:n,path:p});else if(n.nodeType===1)walk(n,p)})}walk(document.body,'');return out}
+function applyCustomTexts(){let saved=visualSettings.customTexts||{};textNodes().forEach(x=>{if(Object.prototype.hasOwnProperty.call(saved,x.path))x.node.nodeValue=saved[x.path]})}
+function buildTextEditor(){let box=document.getElementById('admTextEditor');let nodes=textNodes();box.innerHTML=nodes.map((x,i)=>`<div class="full admin-block"><label>متن ${i+1}</label><textarea rows="2" data-text-path="${x.path}">${escText(x.node.nodeValue.trim())}</textarea></div>`).join('');if(!nodes.length)box.textContent='متنی برای ویرایش پیدا نشد.'}
+function escText(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function saveCustomTexts(){let values={};document.querySelectorAll('[data-text-path]').forEach(x=>values[x.dataset.textPath]=x.value);visualSettings.customTexts={...(visualSettings.customTexts||{}),...values}}
+function showLoginGate(){const welcome=document.getElementById('welcomeGate'),login=document.getElementById('loginGate');if(!welcome||!login){console.error('صفحه خوشامدگویی یا ورود پیدا نشد');return}welcome.classList.add('hidden');login.classList.remove('hidden');login.style.display='grid';setTimeout(()=>document.getElementById('loginUser')?.focus(),250)}
+async function loginApp(){document.getElementById('loginError').textContent='ماژول ورود امن بارگذاری نشد؛ صفحه را تازه‌سازی کنید.'}
+function logoutApp(){sessionStorage.removeItem('mahdiyar_session');document.getElementById('loginGate').classList.remove('hidden');document.getElementById('welcomeGate').classList.add('hidden');document.querySelector('header').classList.add('locked');document.querySelector('main').classList.add('locked');document.querySelector('nav').classList.add('locked');document.body.classList.remove('app-ready');document.getElementById('loginUser').value='';document.getElementById('loginPass').value=''}
+function applyVisualSettings(){let themes={emerald:['#12685f','#082f2b','#f4f2eb','#172b28','#e4ddce','#ffffff'],midnight:['#254b78','#101e37','#eef2f8','#17243a','#d9e1ef','#ffffff'],ivory:['#8a6a37','#4d3920','#f7f1e4','#342b20','#e8dcc5','#fffdf8'],onyx:['#b18a48','#211b14','#181714','#f5eee0','#494033','#25221d'],rose:['#873d50','#401d2a','#f7edf0','#34212a','#ead8dc','#fffafd']};let t=themes[visualSettings.theme]||themes.emerald,r=document.documentElement.style;r.setProperty('--teal',t[0]);r.setProperty('--deep',t[1]);r.setProperty('--bg',t[2]);r.setProperty('--ink',t[3]);r.setProperty('--line',t[4]);r.setProperty('--white',t[5]);r.setProperty('--gold',visualSettings.accent||'#c5a15e');r.setProperty('--accent',visualSettings.accent||'#c5a15e');document.body.style.fontFamily=visualSettings.font||defaultVisual.font;document.body.style.fontSize=visualSettings.size||'14px';document.body.classList.toggle('no-motion',!visualSettings.motion);let logo=visualSettings.logo||'logo.jpg';['brandLogo','welcomeLogo','loginLogo'].forEach(id=>{let el=document.getElementById(id);if(el)el.src=logo});let h=document.querySelector('.brand h1'),sub=document.querySelector('.brand p');if(h)h.textContent=visualSettings.appTitle||defaultVisual.appTitle;if(sub)sub.textContent=visualSettings.appSubtitle||defaultVisual.appSubtitle;let wt=document.getElementById('welcomeTitle'),ws=document.getElementById('welcomeSubtitle');if(wt)wt.textContent=visualSettings.welcomeTitle||defaultVisual.welcomeTitle;if(ws)ws.textContent=visualSettings.welcomeSubtitle||defaultVisual.welcomeSubtitle;document.querySelectorAll('nav button[data-page]').forEach(b=>b.style.display=visualSettings.nav[b.dataset.page]===false?'none':'flex')}
+function openAdmin(){document.getElementById('adminPassword').value='';document.getElementById('adminLockError').textContent='';document.getElementById('adminLock').classList.remove('hidden');setTimeout(()=>document.getElementById('adminPassword').focus(),120)}
+function unlockAdmin(){document.getElementById('adminLockError').textContent='ماژول مدیریت امن بارگذاری نشد؛ صفحه را تازه‌سازی کنید.'}
+function closeAdmin(){document.getElementById('adminGate').classList.add('hidden');applyVisualSettings()}
+function applyAdminPreview(){visualSettings.theme=document.getElementById('admTheme').value;visualSettings.accent=document.getElementById('admAccent').value;visualSettings.font=document.getElementById('admFont').value;visualSettings.size=document.getElementById('admSize').value;visualSettings.motion=document.getElementById('admMotion').checked;applyVisualSettings()}
+async function saveAdminSettings(){applyAdminPreview();visualSettings.welcomeTitle=document.getElementById('admWelcomeTitle').value.trim()||defaultVisual.welcomeTitle;visualSettings.welcomeSubtitle=document.getElementById('admWelcomeSubtitle').value.trim()||defaultVisual.welcomeSubtitle;visualSettings.appTitle=document.getElementById('admAppTitle').value.trim()||defaultVisual.appTitle;visualSettings.appSubtitle=document.getElementById('admAppSubtitle').value.trim()||defaultVisual.appSubtitle;document.querySelectorAll('[data-nav]').forEach(x=>visualSettings.nav[x.dataset.nav]=x.checked);let cats=document.getElementById('admCategories').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!cats.length){alert('حداقل یک دسته‌بندی لازم است.');return}await window.mahdiyarSetCategories?.(cats);visualSettings.ownerPhone=document.getElementById('admOwnerPhone').value.trim();saveCustomTexts();let f=document.getElementById('admLogo').files[0];if(f){if(f.size>1800000){alert('حجم لوگو بهتر است کمتر از ۱٫۸ مگابایت باشد.');return}visualSettings.logo=await new Promise((res,rej)=>{let rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(f)})}localStorage.setItem(ADMIN_STORE,JSON.stringify(visualSettings));applyVisualSettings();closeAdmin();alert('تنظیمات ظاهری با موفقیت ذخیره شد.')}
+function resetAdminSettings(){if(!confirm('همه تنظیمات ظاهری به حالت اولیه برگردد؟'))return;visualSettings={...defaultVisual,nav:{...defaultVisual.nav}};localStorage.removeItem(ADMIN_STORE);loadVisualSettings();openAdminFieldsReset()}
+function openAdminFieldsReset(){document.getElementById('admTheme').value=visualSettings.theme;document.getElementById('admAccent').value=visualSettings.accent;document.getElementById('admFont').value=visualSettings.font;document.getElementById('admSize').value=visualSettings.size;document.getElementById('admMotion').checked=visualSettings.motion;document.getElementById('admWelcomeTitle').value=visualSettings.welcomeTitle;document.getElementById('admWelcomeSubtitle').value=visualSettings.welcomeSubtitle;document.getElementById('admAppTitle').value=visualSettings.appTitle;document.getElementById('admAppSubtitle').value=visualSettings.appSubtitle;document.querySelectorAll('[data-nav]').forEach(x=>x.checked=true);document.getElementById('admCategories').value='کتیبه\nپرچم\nپارچه\nدکور\nسایر';document.getElementById('admOwnerPhone').value=''}
+const originalShowPage=window.showPage;window.showPage=function(p){let current=document.querySelector('.page.active');if(current&&current.id!==p){current.classList.remove('active');void current.offsetWidth}if(typeof originalShowPage==='function')originalShowPage(p);let next=document.getElementById(p);if(next){next.classList.remove('active');void next.offsetWidth;next.classList.add('active')}};
+window.printHeader=function(title,sub){let logo=visualSettings.logo||'logo.jpg';return `<div class="print-head"><img src="${logo}"><div class="print-title"><h1>${visualSettings.welcomeTitle||'گروه جهادی مهدیار'}</h1><p>${visualSettings.appSubtitle||'سامانه مدیریت تجهیزات و فضاسازی هیئت'}</p><h2>${title}</h2><p>${sub||''}</p></div></div>`};
+document.addEventListener('DOMContentLoaded',()=>{loadVisualSettings();document.querySelector('header').classList.add('locked');document.querySelector('main').classList.add('locked');document.querySelector('nav').classList.add('locked');document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')loginApp()});document.getElementById('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')unlockAdmin()});document.getElementById('loginUser').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginPass').focus()});});
+</script>
+<style>.locked{visibility:hidden!important;pointer-events:none!important}.app-ready .locked{visibility:visible!important;pointer-events:auto!important}</style>
+
+<script defer src="mahdyar-extra.js?v=6"></script>
+<script defer src="mahdyar-advanced.js?v=1"></script>
+</body></html>
